@@ -1,0 +1,16 @@
+USE appDB;
+
+CREATE TABLE IF NOT EXISTS sessions (
+    id VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    data MEDIUMBLOB NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_sessions_updated_at (updated_at)
+);
+
+CREATE TABLE IF NOT EXISTS documents (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    filename VARCHAR(255) NOT NULL,
+    content MEDIUMBLOB NOT NULL,
+    file_size INT UNSIGNED NOT NULL,
+    uploaded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
